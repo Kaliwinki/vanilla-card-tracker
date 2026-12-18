@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vanilla-card-tracker"
+version = "0.1.0"
+description = "Suivi manuel local de ses propres cartes prépayées Vanilla (Windows)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+vanilla-card-tracker = "vanilla_card_tracker.ui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,16 @@
+# Données locales : ne jamais publier
+cartes-locales.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Windows / éditeurs
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

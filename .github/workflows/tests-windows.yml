@@ -1,0 +1,22 @@
+name: Tests Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lancer les tests
+        run: python -m unittest discover -s tests -v
+      - name: Vérifier l'import de l'interface
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = "src"
+          python -c "from vanilla_card_tracker.ui import Application; print('interface OK')"
